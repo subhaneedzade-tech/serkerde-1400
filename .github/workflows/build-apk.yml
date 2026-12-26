@@ -1,0 +1,123 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      backend_url:
+        description: 'Render server URL (e.g. https://serkerde-1400.onrender.com)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install web dependencies
+        run: npm install
+
+      - name: Build web bundle for APK
+        env:
+          VITE_BACKEND_URL: ${{ inputs.backend_url || vars.RENDER_SERVER_URL || '' }}
+        run: npm run build
+
+      - name: Install Capacitor Android tooling
+        run: npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Generate Android project & sync web assets
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Enable native Android sticky fullscreen mode
+        run: |
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
+          if [ -n "$MAIN_ACT" ]; then
+            cat > "$MAIN_ACT" << 'EOF'
+          package com.serkerde1400.game;
+
+          import android.os.Bundle;
+          import android.view.WindowManager;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            protected void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              hideSystemBars();
+            }
+
+            @Override
+            public void onWindowFocusChanged(boolean hasFocus) {
+              super.onWindowFocusChanged(hasFocus);
+              if (hasFocus) {
+                hideSystemBars();
+              }
+            }
+
+            private void hideSystemBars() {
+              WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+              WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+              if (controller != null) {
+                controller.setSystemBarsBehavior(
+                  WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                );
+                controller.hide(WindowInsetsCompat.Type.systemBars());
+              }
+            }
+          }
+          EOF
+            echo "Patched immersive fullscreen into $MAIN_ACT"
+          fi
+
+      - name: Apply app icon and fullscreen manifest flags
+        run: |
+          if [ -f public/pwa-512x512.png ]; then
+            for dir in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              mkdir -p "android/app/src/main/res/mipmap-${dir}"
+              cp public/pwa-512x512.png "android/app/src/main/res/mipmap-${dir}/ic_launcher.png"
+              cp public/pwa-512x512.png "android/app/src/main/res/mipmap-${dir}/ic_launcher_round.png"
+              cp public/pwa-maskable-512x512.png "android/app/src/main/res/mipmap-${dir}/ic_launcher_foreground.png"
+            done
+          fi
+          # Remove hardcoded adaptive icon XMLs so our PNG launcher icons display cleanly
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Copy APK with clear name
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk serkerde-1400.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: serkerde-1400-apk
+          path: serkerde-1400.apk
+          retention-days: 30

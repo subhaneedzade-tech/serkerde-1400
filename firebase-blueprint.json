@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "SavedGameDoc": {
+      "title": "Saved Game Snapshot",
+      "description": "Private cloud save holding a player's single-player or per-server multiplayer state as native Firestore maps and lists.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "countryKey": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1
+        },
+        "countryName": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "dayCount": {
+          "type": "number"
+        },
+        "liveEconomy": {
+          "type": "number"
+        },
+        "rawMaterials": {
+          "type": "number"
+        },
+        "livePopulationM": {
+          "type": "number"
+        },
+        "inflationPressure": {
+          "type": "number"
+        },
+        "peaceWelfarePenalty": {
+          "type": "number"
+        },
+        "allyAidCooldownUntil": {
+          "type": "number"
+        },
+        "snapshot": {
+          "type": "object",
+          "description": "Structured native map of game progression (taxes, industry, investments, military, cities, wars, relations, news)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "countryKey",
+        "countryName",
+        "dayCount",
+        "liveEconomy",
+        "rawMaterials",
+        "livePopulationM",
+        "inflationPressure",
+        "peaceWelfarePenalty",
+        "allyAidCooldownUntil",
+        "snapshot",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MpServerSaveDoc": {
+      "title": "Multiplayer Server Player Save",
+      "description": "Private cloud save for a player's country state inside a specific multiplayer room.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "serverName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "countryKey": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1
+        },
+        "countryName": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "dayCount": {
+          "type": "number"
+        },
+        "liveEconomy": {
+          "type": "number"
+        },
+        "rawMaterials": {
+          "type": "number"
+        },
+        "livePopulationM": {
+          "type": "number"
+        },
+        "inflationPressure": {
+          "type": "number"
+        },
+        "peaceWelfarePenalty": {
+          "type": "number"
+        },
+        "allyAidCooldownUntil": {
+          "type": "number"
+        },
+        "snapshot": {
+          "type": "object",
+          "description": "Structured native map of player state in the multiplayer server."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "roomCode",
+        "serverName",
+        "hostName",
+        "countryKey",
+        "countryName",
+        "dayCount",
+        "liveEconomy",
+        "rawMaterials",
+        "livePopulationM",
+        "inflationPressure",
+        "peaceWelfarePenalty",
+        "allyAidCooldownUntil",
+        "snapshot",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MpServerEntry": {
+      "title": "Public Multiplayer Server Entry",
+      "description": "PII-free directory entry for persistent multiplayer servers shown in Find Room and My Servers.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "serverName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "phase": {
+          "type": "string",
+          "enum": ["lobby", "playing"]
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "playerCount": {
+          "type": "number"
+        },
+        "onlineCount": {
+          "type": "number"
+        },
+        "countryKey": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "countryName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "dayCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomCode",
+        "serverName",
+        "ownerId",
+        "hostName",
+        "phase",
+        "isPublished",
+        "playerCount",
+        "onlineCount",
+        "countryKey",
+        "countryName",
+        "dayCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}/saves/{saveId}": {
+      "schema": { "$ref": "#/entities/SavedGameDoc" },
+      "description": "Owner-only single-player game progression saves."
+    },
+    "/users/{uid}/mpSaves/{roomCode}": {
+      "schema": { "$ref": "#/entities/MpServerSaveDoc" },
+      "description": "Owner-only per-server multiplayer country saves."
+    },
+    "/mpServers/{roomCode}": {
+      "schema": { "$ref": "#/entities/MpServerEntry" },
+      "description": "Persistent multiplayer server directory published to Find Room and visible to owners."
+    }
+  }
+}

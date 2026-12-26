@@ -1,0 +1,215 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Primitive helpers ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRoomCode(code) {
+      return code is string && code.size() >= 4 && code.size() <= 8 && code.matches('^[A-Z0-9]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // ---- Validation blueprints (never call existing() or diff() inside) ----
+    function isValidSavedGame(data) {
+      return data.keys().hasAll([
+          'ownerId', 'countryKey', 'countryName', 'dayCount', 'liveEconomy',
+          'rawMaterials', 'livePopulationM', 'inflationPressure',
+          'peaceWelfarePenalty', 'allyAidCooldownUntil', 'snapshot',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'countryKey', 'countryName', 'dayCount', 'liveEconomy',
+          'rawMaterials', 'livePopulationM', 'inflationPressure',
+          'peaceWelfarePenalty', 'allyAidCooldownUntil', 'snapshot',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.countryKey is string && data.countryKey.size() >= 1 && data.countryKey.size() <= 40
+        && data.countryName is string && data.countryName.size() >= 1 && data.countryName.size() <= 80
+        && data.dayCount is number && data.dayCount >= 1 && data.dayCount <= 100000
+        && data.liveEconomy is number && data.liveEconomy >= 0 && data.liveEconomy <= 1000000000000
+        && data.rawMaterials is number && data.rawMaterials >= 0 && data.rawMaterials <= 100000000
+        && data.livePopulationM is number && data.livePopulationM >= 0 && data.livePopulationM <= 10000
+        && data.inflationPressure is number && data.inflationPressure >= 0 && data.inflationPressure <= 100
+        && data.peaceWelfarePenalty is number && data.peaceWelfarePenalty >= 0 && data.peaceWelfarePenalty <= 100
+        && data.allyAidCooldownUntil is number && data.allyAidCooldownUntil >= 0 && data.allyAidCooldownUntil <= 9999999999999
+        && data.snapshot is map && data.snapshot.size() <= 30
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMpServerSave(data) {
+      return data.keys().hasAll([
+          'ownerId', 'roomCode', 'serverName', 'hostName', 'countryKey',
+          'countryName', 'dayCount', 'liveEconomy', 'rawMaterials',
+          'livePopulationM', 'inflationPressure', 'peaceWelfarePenalty',
+          'allyAidCooldownUntil', 'snapshot', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'roomCode', 'serverName', 'hostName', 'countryKey',
+          'countryName', 'dayCount', 'liveEconomy', 'rawMaterials',
+          'livePopulationM', 'inflationPressure', 'peaceWelfarePenalty',
+          'allyAidCooldownUntil', 'snapshot', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.roomCode is string && isValidRoomCode(data.roomCode)
+        && data.serverName is string && data.serverName.size() >= 1 && data.serverName.size() <= 48
+        && data.hostName is string && data.hostName.size() >= 1 && data.hostName.size() <= 32
+        && data.countryKey is string && data.countryKey.size() >= 1 && data.countryKey.size() <= 40
+        && data.countryName is string && data.countryName.size() >= 1 && data.countryName.size() <= 80
+        && data.dayCount is number && data.dayCount >= 1 && data.dayCount <= 100000
+        && data.liveEconomy is number && data.liveEconomy >= 0 && data.liveEconomy <= 1000000000000
+        && data.rawMaterials is number && data.rawMaterials >= 0 && data.rawMaterials <= 100000000
+        && data.livePopulationM is number && data.livePopulationM >= 0 && data.livePopulationM <= 10000
+        && data.inflationPressure is number && data.inflationPressure >= 0 && data.inflationPressure <= 100
+        && data.peaceWelfarePenalty is number && data.peaceWelfarePenalty >= 0 && data.peaceWelfarePenalty <= 100
+        && data.allyAidCooldownUntil is number && data.allyAidCooldownUntil >= 0 && data.allyAidCooldownUntil <= 9999999999999
+        && data.snapshot is map && data.snapshot.size() <= 30
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMpServer(data) {
+      return data.keys().hasAll([
+          'roomCode', 'serverName', 'ownerId', 'hostName', 'phase',
+          'isPublished', 'playerCount', 'onlineCount', 'countryKey',
+          'countryName', 'dayCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'roomCode', 'serverName', 'ownerId', 'hostName', 'phase',
+          'isPublished', 'playerCount', 'onlineCount', 'countryKey',
+          'countryName', 'dayCount', 'createdAt', 'updatedAt'
+        ])
+        && data.roomCode is string && isValidRoomCode(data.roomCode)
+        && data.serverName is string && data.serverName.size() >= 1 && data.serverName.size() <= 48
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.hostName is string && data.hostName.size() >= 1 && data.hostName.size() <= 32
+        && data.phase is string && (data.phase == 'lobby' || data.phase == 'playing')
+        && data.isPublished is bool
+        && data.playerCount is number && data.playerCount >= 0 && data.playerCount <= 8
+        && data.onlineCount is number && data.onlineCount >= 0 && data.onlineCount <= 8
+        && data.countryKey is string && data.countryKey.size() <= 40
+        && data.countryName is string && data.countryName.size() <= 80
+        && data.dayCount is number && data.dayCount >= 1 && data.dayCount <= 100000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ---- Private single-player cloud saves ----
+    match /users/{uid}/saves/{saveId} {
+      allow get: if isOwner(uid) && isValidId(uid) && isValidId(saveId);
+      allow list: if isOwner(uid) && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(uid)
+        && isValidId(saveId)
+        && uid == request.auth.uid
+        && isValidSavedGame(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(uid)
+        && isValidId(saveId)
+        && uid == request.auth.uid
+        && isValidSavedGame(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'countryKey', 'countryName', 'dayCount', 'liveEconomy',
+          'rawMaterials', 'livePopulationM', 'inflationPressure',
+          'peaceWelfarePenalty', 'allyAidCooldownUntil', 'snapshot',
+          'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(uid) && isValidId(saveId) && uid == request.auth.uid;
+    }
+
+    // ---- Private per-server multiplayer player saves ----
+    match /users/{uid}/mpSaves/{roomCode} {
+      allow get: if isOwner(uid) && isValidId(uid) && isValidRoomCode(roomCode);
+      allow list: if isOwner(uid) && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(uid)
+        && isValidRoomCode(roomCode)
+        && uid == request.auth.uid
+        && isValidMpServerSave(incoming())
+        && incoming().roomCode == roomCode
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(uid)
+        && isValidRoomCode(roomCode)
+        && uid == request.auth.uid
+        && isValidMpServerSave(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().roomCode == existing().roomCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'serverName', 'hostName', 'countryKey', 'countryName',
+          'dayCount', 'liveEconomy', 'rawMaterials', 'livePopulationM',
+          'inflationPressure', 'peaceWelfarePenalty', 'allyAidCooldownUntil',
+          'snapshot', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(uid) && isValidRoomCode(roomCode) && uid == request.auth.uid;
+    }
+
+    // ---- Persistent Find Room & My Servers directory (no PII) ----
+    match /mpServers/{roomCode} {
+      allow get: if isSignedIn()
+        && isValidRoomCode(roomCode)
+        && (existing().isPublished == true || existing().ownerId == request.auth.uid);
+      allow list: if isSignedIn()
+        && (resource.data.isPublished == true || resource.data.ownerId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidRoomCode(roomCode)
+        && isValidMpServer(incoming())
+        && incoming().roomCode == roomCode
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidRoomCode(roomCode)
+        && isValidMpServer(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().roomCode == existing().roomCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'serverName', 'hostName', 'phase', 'isPublished', 'playerCount',
+          'onlineCount', 'countryKey', 'countryName', 'dayCount', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidRoomCode(roomCode)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

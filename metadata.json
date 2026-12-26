@@ -1,0 +1,6 @@
+{
+  "name": "Sərkərdə",
+  "description": "İnteraktiv dünya xəritəsi üzərində ölkə seçimi və strategiya oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

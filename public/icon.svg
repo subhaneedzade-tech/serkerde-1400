@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sərkərdə 1400">
+  <rect width="512" height="512" rx="96" fill="#181410"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="#231b13" stroke="#d4a04a" stroke-width="10" stroke-opacity="0.7"/>
+  <!-- Shield -->
+  <path d="M256 98 L382 146 V258 C382 338 326 396 256 422 C186 396 130 338 130 258 V146 Z" fill="#3a2815" stroke="#f0c46c" stroke-width="14"/>
+  <!-- Inner shield border -->
+  <path d="M256 122 L358 161 V255 C358 322 312 372 256 396 C200 372 154 322 154 255 V161 Z" fill="none" stroke="#c28b38" stroke-width="4" stroke-opacity="0.75"/>
+  <!-- Crossed swords -->
+  <g stroke="#fde68a" stroke-width="14" stroke-linecap="round">
+    <line x1="196" y1="308" x2="316" y2="188"/>
+    <line x1="316" y1="308" x2="196" y2="188"/>
+  </g>
+  <g stroke="#d4a04a" stroke-width="12" stroke-linecap="round">
+    <line x1="190" y1="276" x2="228" y2="314"/>
+    <line x1="322" y1="276" x2="284" y2="314"/>
+  </g>
+  <circle cx="256" cy="248" r="18" fill="#10b981" stroke="#fde68a" stroke-width="6"/>
+</svg>
