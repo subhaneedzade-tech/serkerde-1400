@@ -31,7 +31,7 @@ jobs:
           java-version: '21'
 
       - name: Install web dependencies
-        run: npm install --legacy-peer-deps
+        run: npm install --include=dev --legacy-peer-deps
 
       - name: Build web bundle for APK
         env:
