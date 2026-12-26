@@ -9,6 +9,7 @@ import { WebSocket, WebSocketServer } from 'ws';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const projectRoot = path.basename(__dirname) === 'dist-server' ? path.resolve(__dirname, '..') : __dirname;
 
 const PORT = Number(process.env.PORT || 3000);
 const isProd = process.env.NODE_ENV === 'production';
@@ -360,7 +361,7 @@ const rooms = new Map<string, RoomState>();
 const socketMeta = new WeakMap<WebSocket, { roomCode: string | null; playerId: string | null }>();
 let activeWss: WebSocketServer | null = null;
 
-const ROOMS_DATA_DIR = path.resolve(__dirname, 'data');
+const ROOMS_DATA_DIR = path.resolve(projectRoot, 'data');
 const ROOMS_DATA_FILE = path.join(ROOMS_DATA_DIR, 'mp_rooms.json');
 let saveRoomsTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -1125,7 +1126,7 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
+    const distDir = path.resolve(projectRoot, 'dist');
     if (fs.existsSync(distDir)) {
       app.use(express.static(distDir));
       app.get('*', (_req, res) => {
