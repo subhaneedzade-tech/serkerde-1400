@@ -53,6 +53,7 @@ jobs:
             cat > "$MAIN_ACT" << 'EOF'
           package com.serkerde1400.game;
 
+          import android.content.pm.ActivityInfo;
           import android.os.Bundle;
           import android.view.WindowManager;
           import androidx.core.view.WindowCompat;
@@ -64,6 +65,7 @@ jobs:
             @Override
             protected void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
+              setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
               getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
               hideSystemBars();
             }
@@ -89,7 +91,7 @@ jobs:
             }
           }
           EOF
-            echo "Patched immersive fullscreen into $MAIN_ACT"
+            echo "Patched immersive fullscreen + sensorLandscape into $MAIN_ACT"
           fi
 
       - name: Apply app icon and fullscreen manifest flags
@@ -104,6 +106,12 @@ jobs:
           fi
           # Remove hardcoded adaptive icon XMLs so our PNG launcher icons display cleanly
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          # Enforce sensorLandscape in AndroidManifest.xml so the game launches sideways
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ] && ! grep -q "screenOrientation" "$MANIFEST"; then
+            sed -i 's|<activity |<activity android:screenOrientation="sensorLandscape" |' "$MANIFEST"
+            echo "Added android:screenOrientation=sensorLandscape to AndroidManifest.xml"
+          fi
 
       - name: Build Debug APK
         working-directory: android

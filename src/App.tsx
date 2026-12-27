@@ -3737,33 +3737,33 @@ export default function App() {
 
       {/* Top Bar */}
       {!controlledCountry ? (
-        <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex safe-top-bar items-center justify-between gap-3 border-b border-amber-300/20 bg-[#181410]/95 px-3 sm:px-6">
+        <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex safe-top-bar items-center justify-between gap-2 border-b border-amber-300/20 bg-[#181410]/95 px-2 sm:gap-3 sm:px-6">
           <span
-            className="pointer-events-auto text-base font-bold tracking-tight text-amber-200 whitespace-nowrap shrink-0 sm:text-lg"
+            className="pointer-events-auto text-xs font-bold tracking-tight text-amber-200 whitespace-nowrap shrink-0 sm:text-lg"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {t.appTitle}
           </span>
 
           <h1
-            className="min-w-0 truncate text-center text-sm font-semibold tracking-tight text-amber-50 sm:text-xl"
+            className="min-w-0 truncate text-center text-[11px] font-semibold tracking-tight text-amber-50 sm:text-xl"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {t.selectRealmPrompt}
           </h1>
 
-          <div className="pointer-events-auto flex items-center gap-1.5 shrink-0">
+          <div className="pointer-events-auto flex items-center gap-1 shrink-0 sm:gap-1.5">
             <button
               type="button"
               onClick={toggleFullscreen}
               aria-label={isFullscreen ? 'Tam ekrandan çıx' : 'Tam ekran'}
               title={isFullscreen ? 'Tam ekrandan çıx' : 'Tam ekran'}
-              className="flex h-10 w-10 items-center justify-center rounded-md border border-amber-300/25 bg-[#2a2016]/85 text-amber-100 transition-colors hover:border-amber-300/50 hover:bg-amber-900/45 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300"
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-amber-300/25 bg-[#2a2016]/85 text-amber-100 transition-colors hover:border-amber-300/50 hover:bg-amber-900/45 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 sm:h-9 sm:w-9"
             >
               {isFullscreen ? (
-                <Minimize2 className="h-4 w-4" aria-hidden="true" />
+                <Minimize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               ) : (
-                <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                <Maximize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               )}
             </button>
             <button
@@ -3771,12 +3771,12 @@ export default function App() {
               onClick={toggleAllAudio}
               aria-label={muted ? t.unmuteAll : t.muteAll}
               title={muted ? t.unmuteAll : t.muteAll}
-              className="flex h-10 w-10 items-center justify-center rounded-md border border-amber-300/25 bg-[#2a2016]/85 text-amber-100 transition-colors hover:border-amber-300/50 hover:bg-amber-900/45 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300"
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-amber-300/25 bg-[#2a2016]/85 text-amber-100 transition-colors hover:border-amber-300/50 hover:bg-amber-900/45 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 sm:h-9 sm:w-9"
             >
               {muted ? (
-                <VolumeX className="h-4 w-4" aria-hidden="true" />
+                <VolumeX className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               ) : (
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
+                <Volume2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -4021,11 +4021,11 @@ export default function App() {
                     </p>
                   )}
 
-                  <div className="mt-3.5 flex items-center gap-2.5">
+                  <div className="mt-3 flex items-center gap-2">
                     <button
                       type="button"
                       onClick={handleCancelPending}
-                      className="flex h-11 flex-1 items-center justify-center rounded-lg border border-amber-300/20 bg-stone-800/80 text-sm font-medium text-amber-100 transition-colors hover:bg-stone-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300"
+                      className="flex h-9 flex-1 items-center justify-center rounded-lg border border-amber-300/20 bg-stone-800/80 text-xs font-medium text-amber-100 transition-colors hover:bg-stone-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 sm:h-10 sm:text-sm"
                     >
                       {t.cancel}
                     </button>
@@ -4033,7 +4033,7 @@ export default function App() {
                       type="button"
                       disabled={Boolean(takenBy)}
                       onClick={handleConfirmCountry}
-                      className="flex h-11 flex-1 items-center justify-center rounded-lg bg-amber-700 text-sm font-medium text-amber-50 transition-colors hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300"
+                      className="flex h-9 flex-1 items-center justify-center rounded-lg bg-amber-700 text-xs font-medium text-amber-50 transition-colors hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 sm:h-10 sm:text-sm"
                     >
                       {t.confirm}
                     </button>
@@ -4054,10 +4054,10 @@ export default function App() {
         >
           <nav
             aria-label="Siyasət menyusu"
-            className={`fixed safe-bottom safe-left z-40 flex flex-col gap-1 overflow-hidden rounded-xl border border-amber-300/22 bg-[#1c1610]/97 p-1.5 shadow-xl transition-[width,border-radius] duration-200 ease-out md:bottom-auto md:left-3 md:top-[76px] ${
+            className={`fixed safe-bottom safe-left z-40 flex flex-col gap-0.5 overflow-hidden rounded-lg border border-amber-300/22 bg-[#1c1610]/97 p-1 shadow-xl transition-[width,border-radius] duration-200 ease-out md:bottom-auto md:left-3 md:top-[76px] md:gap-1 md:rounded-xl md:p-1.5 ${
               railExpanded || activePolicy !== null
-                ? 'w-[48px] md:w-[192px]'
-                : 'w-[48px] hover:w-[192px]'
+                ? 'w-[36px] md:w-[192px]'
+                : 'w-[36px] hover:w-[192px] md:w-[48px]'
             } ${activePolicy !== null ? 'md:rounded-r-none' : ''}`}
           >
             <button
@@ -4070,13 +4070,13 @@ export default function App() {
               aria-expanded={activePolicy === 'domestic'}
               aria-label="Daxili siyasət"
               title="Daxili siyasət"
-              className={`flex h-10 w-full items-center gap-3 overflow-hidden rounded-lg px-2 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 sm:text-sm ${
+              className={`flex h-7 w-full items-center gap-2.5 overflow-hidden rounded-md px-1.5 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 md:h-10 md:gap-3 md:rounded-lg md:px-2 md:text-sm ${
                 activePolicy === 'domestic'
                   ? 'bg-amber-700/90 text-white'
                   : 'text-amber-50 hover:bg-amber-900/40'
               }`}
             >
-              <Landmark className="h-[18px] w-[18px] shrink-0 text-amber-200" aria-hidden="true" />
+              <Landmark className="h-4 w-4 shrink-0 text-amber-200 md:h-[18px] md:w-[18px]" aria-hidden="true" />
               <span
                 className={`transition-opacity duration-150 ${
                   railExpanded || activePolicy !== null ? 'opacity-100' : 'opacity-0'
@@ -4096,13 +4096,13 @@ export default function App() {
               aria-expanded={activePolicy === 'foreign'}
               aria-label={t.railForeign}
               title={t.railForeign}
-              className={`flex h-10 w-full items-center gap-3 overflow-hidden rounded-lg px-2 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 sm:text-sm ${
+              className={`flex h-7 w-full items-center gap-2.5 overflow-hidden rounded-md px-1.5 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 md:h-10 md:gap-3 md:rounded-lg md:px-2 md:text-sm ${
                 activePolicy === 'foreign'
                   ? 'bg-amber-700/90 text-white'
                   : 'text-amber-50 hover:bg-amber-900/40'
               }`}
             >
-              <Globe className="h-[18px] w-[18px] shrink-0 text-amber-200" aria-hidden="true" />
+              <Globe className="h-4 w-4 shrink-0 text-amber-200 md:h-[18px] md:w-[18px]" aria-hidden="true" />
               <span
                 className={`transition-opacity duration-150 ${
                   railExpanded || activePolicy !== null ? 'opacity-100' : 'opacity-0'
@@ -4122,13 +4122,13 @@ export default function App() {
               aria-expanded={activePolicy === 'defense'}
               aria-label={t.railDefense}
               title={t.railDefense}
-              className={`flex h-10 w-full items-center gap-3 overflow-hidden rounded-lg px-2 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 sm:text-sm ${
+              className={`flex h-7 w-full items-center gap-2.5 overflow-hidden rounded-md px-1.5 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 md:h-10 md:gap-3 md:rounded-lg md:px-2 md:text-sm ${
                 activePolicy === 'defense'
                   ? 'bg-amber-700/90 text-white'
                   : 'text-amber-50 hover:bg-amber-900/40'
               }`}
             >
-              <Shield className="h-[18px] w-[18px] shrink-0 text-sky-300" aria-hidden="true" />
+              <Shield className="h-4 w-4 shrink-0 text-sky-300 md:h-[18px] md:w-[18px]" aria-hidden="true" />
               <span
                 className={`transition-opacity duration-150 ${
                   railExpanded || activePolicy !== null ? 'opacity-100' : 'opacity-0'
@@ -4148,7 +4148,7 @@ export default function App() {
               aria-expanded={activePolicy === 'news'}
               aria-label="Xronika"
               title="Xronika"
-              className={`flex h-10 w-full items-center justify-between gap-2 overflow-hidden rounded-lg px-2 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 sm:text-sm ${
+              className={`flex h-7 w-full items-center justify-between gap-2 overflow-hidden rounded-md px-1.5 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 md:h-10 md:rounded-lg md:px-2 md:text-sm ${
                 activePolicy === 'news'
                   ? 'bg-amber-700/90 text-white'
                   : unreadNews > 0 && newsItems[0]?.severity === 'critical'
@@ -4156,10 +4156,10 @@ export default function App() {
                     : 'text-amber-50 hover:bg-amber-900/40'
               }`}
             >
-              <span className="flex items-center gap-3">
-                <span className="relative flex h-[18px] w-[18px] shrink-0 items-center justify-center">
+              <span className="flex items-center gap-2.5 md:gap-3">
+                <span className="relative flex h-4 w-4 shrink-0 items-center justify-center md:h-[18px] md:w-[18px]">
                   <Newspaper
-                    className={`h-[18px] w-[18px] ${
+                    className={`h-4 w-4 md:h-[18px] md:w-[18px] ${
                       unreadNews > 0 && newsItems[0]?.severity === 'critical'
                         ? 'text-rose-300'
                         : 'text-amber-200'
@@ -4168,7 +4168,7 @@ export default function App() {
                   />
                   {unreadNews > 0 && (
                     <span
-                      className={`absolute -right-1 -top-1 h-2 w-2 rounded-full transition-opacity ${
+                      className={`absolute -right-1 -top-1 h-1.5 w-1.5 rounded-full transition-opacity md:h-2 md:w-2 ${
                         railExpanded || activePolicy !== null ? 'opacity-0' : 'opacity-100'
                       } ${newsItems[0]?.severity === 'critical' ? 'bg-rose-400' : 'bg-amber-300'}`}
                       aria-hidden="true"
@@ -4210,13 +4210,13 @@ export default function App() {
               aria-expanded={activePolicy === 'settings'}
               aria-label={t.railSettings}
               title={t.railSettings}
-              className={`flex h-10 w-full items-center gap-3 overflow-hidden rounded-lg px-2 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 sm:text-sm ${
+              className={`flex h-7 w-full items-center gap-2.5 overflow-hidden rounded-md px-1.5 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-300 md:h-10 md:gap-3 md:rounded-lg md:px-2 md:text-sm ${
                 activePolicy === 'settings'
                   ? 'bg-amber-700/90 text-white'
                   : 'text-amber-50 hover:bg-amber-900/40'
               }`}
             >
-              <Settings className="h-[18px] w-[18px] shrink-0 text-amber-300" aria-hidden="true" />
+              <Settings className="h-4 w-4 shrink-0 text-amber-300 md:h-[18px] md:w-[18px]" aria-hidden="true" />
               <span
                 className={`transition-opacity duration-150 ${
                   railExpanded || activePolicy !== null ? 'opacity-100' : 'opacity-0'
@@ -4637,50 +4637,50 @@ export default function App() {
       ) : (
         <>
           {/* Mobile compact map controls (bottom-right thumb zone, safely above Android/iOS nav bar) */}
-          <div className="fixed safe-bottom safe-right z-20 flex flex-col gap-1.5 md:hidden">
+          <div className="fixed safe-bottom safe-right z-20 flex flex-col gap-1 md:hidden">
             <button
               type="button"
               onClick={toggleFullscreen}
               aria-label={isFullscreen ? 'Tam ekrandan çıx' : 'Tam ekran'}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-300/35 bg-[#1c1610]/92 text-amber-200 active:bg-amber-900/60"
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-amber-300/35 bg-[#1c1610]/92 text-amber-200 active:bg-amber-900/60"
             >
               {isFullscreen ? (
-                <Minimize2 className="h-4 w-4" aria-hidden="true" />
+                <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
               ) : (
-                <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
               )}
             </button>
             <button
               type="button"
               onClick={() => handleZoom(1.35)}
               aria-label="Yaxınlaşdır"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-300/25 bg-[#1c1610]/92 text-amber-100 active:bg-amber-900/60"
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-amber-300/25 bg-[#1c1610]/92 text-amber-100 active:bg-amber-900/60"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => handleZoom(1 / 1.35)}
               aria-label="Uzaqlaşdır"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-300/25 bg-[#1c1610]/92 text-amber-100 active:bg-amber-900/60"
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-amber-300/25 bg-[#1c1610]/92 text-amber-100 active:bg-amber-900/60"
             >
-              <Minus className="h-4 w-4" aria-hidden="true" />
+              <Minus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={handleFocusControlled}
               aria-label="Ölkəyə yaxınlaş"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-300/25 bg-[#1c1610]/92 text-emerald-300 active:bg-amber-900/60"
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-amber-300/25 bg-[#1c1610]/92 text-emerald-300 active:bg-amber-900/60"
             >
-              <Crosshair className="h-4 w-4" aria-hidden="true" />
+              <Crosshair className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={handleReset}
               aria-label="Yeni oyun"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-300/25 bg-[#1c1610]/92 text-amber-100 active:bg-amber-900/60"
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-amber-300/25 bg-[#1c1610]/92 text-amber-100 active:bg-amber-900/60"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
 
@@ -4962,37 +4962,37 @@ export default function App() {
               role="dialog"
               aria-modal="true"
               onClick={(e) => e.stopPropagation()}
-              className="panel-enter w-full max-w-xs rounded-xl border border-amber-300/40 bg-[#1c1610]/97 p-5 shadow-2xl space-y-3"
+              className="panel-enter w-full max-w-[280px] rounded-xl border border-amber-300/40 bg-[#1c1610]/97 p-3.5 shadow-2xl space-y-2.5 sm:max-w-xs sm:p-5 sm:space-y-3"
             >
               <div>
                 <h2
-                  className="text-base font-semibold text-amber-50"
+                  className="text-sm font-semibold text-amber-50 sm:text-base"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {city.name}
                 </h2>
-                <p className="text-xs text-amber-200/70">
+                <p className="text-[11px] text-amber-200/70 sm:text-xs">
                   {city.isBorder ? 'Sərhəd şəhəri / qalası' : 'Mərkəzi şəhər'} · Qarnizon: {formatCount(city.garrison)}
                 </p>
               </div>
 
-              <div className="space-y-2 rounded-lg border border-amber-300/15 bg-[#140f0a] p-3">
-                <label className="block text-[11px] text-amber-200/80">
+              <div className="space-y-1.5 rounded-lg border border-amber-300/15 bg-[#140f0a] p-2.5 sm:space-y-2 sm:p-3">
+                <label className="block text-[10px] text-amber-200/80 sm:text-[11px]">
                   Yerləşdiriləcək qoşun (mövcud: {formatCount(military.soldiers)})
                 </label>
-                <div className="flex gap-2">
+                <div className="flex gap-1.5 sm:gap-2">
                   <input
                     type="number"
                     min={1}
                     max={military.soldiers}
                     value={cityDeployInput}
                     onChange={(e) => setCityDeployInput(e.target.value)}
-                    className="h-9 flex-1 rounded-md border border-amber-300/25 bg-[#1e1710] px-2.5 text-xs text-amber-50 focus:outline-none"
+                    className="h-8 flex-1 rounded-md border border-amber-300/25 bg-[#1e1710] px-2 text-xs text-amber-50 focus:outline-none sm:h-9 sm:px-2.5"
                   />
                   <button
                     type="button"
                     onClick={() => handleDeployToCity(city.id, Number(cityDeployInput))}
-                    className="h-9 rounded-md bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-500 cursor-pointer"
+                    className="h-8 rounded-md bg-emerald-600 px-2.5 text-[11px] font-semibold text-white hover:bg-emerald-500 cursor-pointer sm:h-9 sm:px-3 sm:text-xs"
                   >
                     Yerləşdir
                   </button>
@@ -5003,7 +5003,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleToggleCityBorder(city.id)}
-                  className={`flex h-10 w-full items-center justify-center rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`flex h-8 w-full items-center justify-center rounded-lg text-[11px] font-semibold transition-colors cursor-pointer sm:h-10 sm:text-xs ${
                     city.borderClosed
                       ? 'bg-emerald-700 text-white hover:bg-emerald-600'
                       : 'bg-rose-700 text-white hover:bg-rose-600'
@@ -5016,7 +5016,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSelectedCityId(null)}
-                className="flex h-9 w-full items-center justify-center rounded-lg border border-amber-300/20 bg-stone-800/80 text-xs text-amber-100 hover:bg-stone-700 cursor-pointer"
+                className="flex h-8 w-full items-center justify-center rounded-lg border border-amber-300/20 bg-stone-800/80 text-[11px] text-amber-100 hover:bg-stone-700 cursor-pointer sm:h-9 sm:text-xs"
               >
                 Bağla
               </button>
@@ -5041,37 +5041,37 @@ export default function App() {
               role="dialog"
               aria-modal="true"
               onClick={(e) => e.stopPropagation()}
-              className="panel-enter w-full max-w-xs rounded-xl border border-rose-400/45 bg-[#1c1610]/97 p-5 shadow-2xl space-y-3"
+              className="panel-enter w-full max-w-[280px] rounded-xl border border-rose-400/45 bg-[#1c1610]/97 p-3.5 shadow-2xl space-y-2.5 sm:max-w-xs sm:p-5 sm:space-y-3"
             >
               <div>
                 <h2
-                  className="text-base font-semibold text-rose-200"
+                  className="text-sm font-semibold text-rose-200 sm:text-base"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {inv.enemyName} hücumu
                 </h2>
-                <p className="text-xs text-amber-200/75">
+                <p className="text-[11px] text-amber-200/75 sm:text-xs">
                   Düşmən: {formatCount(inv.enemyTroops)} · Sizin qoşun: {formatCount(inv.playerTroopsSent)}
                 </p>
               </div>
 
-              <div className="space-y-2 rounded-lg border border-amber-300/15 bg-[#140f0a] p-3">
-                <label className="block text-[11px] text-amber-200/80">
+              <div className="space-y-1.5 rounded-lg border border-amber-300/15 bg-[#140f0a] p-2.5 sm:space-y-2 sm:p-3">
+                <label className="block text-[10px] text-amber-200/80 sm:text-[11px]">
                   Cəbhəyə göndəriləcək qoşun (mövcud: {formatCount(military.soldiers)})
                 </label>
-                <div className="flex gap-2">
+                <div className="flex gap-1.5 sm:gap-2">
                   <input
                     type="number"
                     min={1}
                     max={military.soldiers}
                     value={invasionSendInput}
                     onChange={(e) => setInvasionSendInput(e.target.value)}
-                    className="h-9 flex-1 rounded-md border border-amber-300/25 bg-[#1e1710] px-2.5 text-xs text-amber-50 focus:outline-none"
+                    className="h-8 flex-1 rounded-md border border-amber-300/25 bg-[#1e1710] px-2 text-xs text-amber-50 focus:outline-none sm:h-9 sm:px-2.5"
                   />
                   <button
                     type="button"
                     onClick={() => handleSendTroopsToInvasion(inv.id, Number(invasionSendInput))}
-                    className="h-9 rounded-md bg-rose-700 px-3 text-xs font-semibold text-white hover:bg-rose-600 cursor-pointer"
+                    className="h-8 rounded-md bg-rose-700 px-2.5 text-[11px] font-semibold text-white hover:bg-rose-600 cursor-pointer sm:h-9 sm:px-3 sm:text-xs"
                   >
                     Göndər
                   </button>
@@ -5082,7 +5082,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleRequestInvasionAllyAid(inv.id)}
-                  className="flex h-10 w-full items-center justify-center rounded-lg bg-emerald-700 text-xs font-semibold text-white hover:bg-emerald-600 cursor-pointer"
+                  className="flex h-8 w-full items-center justify-center rounded-lg bg-emerald-700 text-[11px] font-semibold text-white hover:bg-emerald-600 cursor-pointer sm:h-10 sm:text-xs"
                 >
                   Müttəfiqdən kömək istə (30 san)
                 </button>

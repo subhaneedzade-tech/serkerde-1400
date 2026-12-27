@@ -4,6 +4,20 @@ import 'flag-icons/css/flag-icons.min.css';
 import App from './App.tsx';
 import './index.css';
 
+// Clean up any stale dev-mode service worker left by earlier PWA devOptions
+if (import.meta.env.DEV && 'serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .getRegistrations()
+    .then((regs) => regs.forEach((r) => void r.unregister()))
+    .catch(() => {});
+  if ('caches' in window) {
+    caches
+      .keys()
+      .then((keys) => keys.forEach((k) => void caches.delete(k)))
+      .catch(() => {});
+  }
+}
+
 interface ErrorBoundaryState {
   error: Error | null;
 }

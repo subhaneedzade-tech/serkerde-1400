@@ -18,18 +18,35 @@ export function isRunningStandalone(): boolean {
   );
 }
 
+export async function lockLandscapeOrientation(): Promise<void> {
+  if (typeof window === 'undefined' || !window.matchMedia('(pointer: coarse)').matches) return;
+  try {
+    const orient = window.screen?.orientation;
+    if (orient && typeof orient.lock === 'function') {
+      await orient.lock('landscape');
+    }
+  } catch {
+    // Some browsers/iOS Safari do not allow orientation lock outside fullscreen
+  }
+}
+
 export async function requestImmersiveFullscreen(): Promise<boolean> {
   if (typeof document === 'undefined') return false;
   const doc = document as FullscreenDocument;
-  if (doc.fullscreenElement || doc.webkitFullscreenElement) return true;
+  if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+    await lockLandscapeOrientation();
+    return true;
+  }
   const el = document.documentElement as FullscreenElement;
   try {
     if (el.requestFullscreen) {
       await el.requestFullscreen({ navigationUI: 'hide' });
+      await lockLandscapeOrientation();
       return true;
     }
     if (el.webkitRequestFullscreen) {
       await el.webkitRequestFullscreen({ navigationUI: 'hide' });
+      await lockLandscapeOrientation();
       return true;
     }
   } catch {

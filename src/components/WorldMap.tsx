@@ -158,7 +158,10 @@ interface ParsedCountry {
 
 const MAP_WIDTH = 1440;
 const MAP_HEIGHT = 790;
-const BAKE_SCALE = 2; // 2880 x 1580 crisp offscreen cache (fast on mobile & desktop)
+const IS_COARSE_MOBILE =
+  typeof window !== 'undefined' &&
+  (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900);
+const BAKE_SCALE = IS_COARSE_MOBILE ? 1.5 : 2; // Lighter cache on phones for smooth panning
 const PICK_SCALE = 1; // 1440 x 790 O(1) color-ID hit-test canvas
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 16;
@@ -2531,7 +2534,9 @@ export function WorldMap({
     if (cityLayerRef.current) {
       const showCities = cam.k >= 2.2 && Boolean(selectedKeyRef.current);
       cityLayerRef.current.style.opacity = showCities ? '1' : '0';
-      cityLayerRef.current.style.pointerEvents = showCities ? 'auto' : 'none';
+      cityLayerRef.current.style.visibility = showCities ? 'visible' : 'hidden';
+      // Keep the fullscreen wrapper non-interactive so dragging/panning near castles always works!
+      cityLayerRef.current.style.pointerEvents = 'none';
       if (showCities && selectedKeyRef.current) {
         const playerC = mapAssets.byKey.get(selectedKeyRef.current);
         if (playerC) {
@@ -2748,9 +2753,10 @@ export function WorldMap({
       scheduleDraw();
       return;
     }
-    // Throttle animation gently (~15 FPS) so movement feels calm & CPU stays cool
+    // Throttle animation gently (~7 FPS on mobile, ~15 FPS on desktop) & pause during active touch drag/pinch
+    const frameIntervalMs = IS_COARSE_MOBILE ? 140 : 66;
     const tick = (now: number) => {
-      if (now - lastWarFrameMsRef.current >= 66) {
+      if (!isInteractingRef.current && now - lastWarFrameMsRef.current >= frameIntervalMs) {
         lastWarFrameMsRef.current = now;
         draw();
       }
@@ -2772,7 +2778,8 @@ export function WorldMap({
 
     const updateSize = () => {
       const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const isTouch = window.matchMedia('(pointer: coarse)').matches || rect.width < 900;
+      const dpr = isTouch ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       const width = Math.max(1, Math.floor(rect.width));
       const height = Math.max(1, Math.floor(rect.height));
       sizeRef.current = { width, height, dpr };
@@ -3159,7 +3166,7 @@ export function WorldMap({
       <div
         ref={cityLayerRef}
         className="pointer-events-none fixed inset-0 z-15 overflow-hidden transition-opacity duration-200"
-        style={{ opacity: 0 }}
+        style={{ opacity: 0, visibility: 'hidden' }}
       >
         {cities.map((city) => (
           <div
@@ -3177,7 +3184,7 @@ export function WorldMap({
                 e.stopPropagation();
                 onClickCity?.(city);
               }}
-              className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold shadow-md transition-transform hover:scale-105 cursor-pointer whitespace-nowrap ${
+              className={`touch-manipulation flex items-center gap-0.5 rounded-full border px-1.5 py-0.5 text-[9px] font-semibold shadow-md transition-transform hover:scale-105 cursor-pointer whitespace-nowrap sm:gap-1 sm:px-2 sm:text-[10px] ${
                 city.borderClosed
                   ? 'border-rose-400 bg-rose-950/92 text-rose-100'
                   : city.isBorder
@@ -3219,7 +3226,7 @@ export function WorldMap({
                   e.stopPropagation();
                   onSendRelationCaravan?.(nKey);
                 }}
-                className="rounded-md border border-sky-200/85 bg-sky-600/95 px-2.5 py-1 text-[10px] font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-sky-500 cursor-pointer whitespace-nowrap"
+                className="touch-manipulation rounded-md border border-sky-200/85 bg-sky-600/95 px-2 py-0.5 text-[9px] font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-sky-500 cursor-pointer whitespace-nowrap sm:px-2.5 sm:py-1 sm:text-[10px]"
               >
                 Əlaqə yarat
               </button>
@@ -3252,7 +3259,7 @@ export function WorldMap({
                     e.stopPropagation();
                     onClickInvasion?.(inv);
                   }}
-                  className="flex flex-col items-center rounded-md border border-rose-200/85 bg-rose-800/95 px-2.5 py-1 text-[10px] font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-rose-700 cursor-pointer whitespace-nowrap"
+                  className="touch-manipulation flex flex-col items-center rounded-md border border-rose-200/85 bg-rose-800/95 px-1.5 py-0.5 text-[9px] font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-rose-700 cursor-pointer whitespace-nowrap sm:px-2.5 sm:py-1 sm:text-[10px]"
                 >
                   <span className="text-[9px] font-normal text-rose-100">
                     {inv.enemyName}: {inv.enemyTroops} qoşun
@@ -3307,9 +3314,9 @@ export function WorldMap({
                         e.stopPropagation();
                         onSuppressRebellion?.(r.id);
                       }}
-                      className="flex flex-col items-center rounded-md border border-rose-300/80 bg-rose-700/95 px-2.5 py-1 text-[10px] font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-rose-600 cursor-pointer whitespace-nowrap"
+                      className="touch-manipulation flex flex-col items-center rounded-md border border-rose-300/80 bg-rose-700/95 px-1.5 py-0.5 text-[9px] font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-rose-600 cursor-pointer whitespace-nowrap sm:px-2.5 sm:py-1 sm:text-[10px]"
                     >
-                      <span className="text-[9px] font-normal text-rose-100/90">
+                      <span className="text-[8px] font-normal text-rose-100/90 sm:text-[9px]">
                         Üsyan · {r.label}
                       </span>
                       <span>Üsyanı yatır</span>
@@ -3321,7 +3328,7 @@ export function WorldMap({
                           e.stopPropagation();
                           onRequestRebellionHelp?.(r.id);
                         }}
-                        className="rounded border border-emerald-300/70 bg-emerald-700/92 px-2 py-0.5 text-[9px] font-semibold text-white shadow hover:bg-emerald-600 cursor-pointer whitespace-nowrap"
+                        className="touch-manipulation rounded border border-emerald-300/70 bg-emerald-700/92 px-1.5 py-0.5 text-[8px] font-semibold text-white shadow hover:bg-emerald-600 cursor-pointer whitespace-nowrap sm:px-2 sm:text-[9px]"
                       >
                         Kömək istə
                       </button>

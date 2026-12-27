@@ -223,24 +223,24 @@ export function MainMenu({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#140f0a]/65 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#140f0a]/80 p-2 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Sərkərdə 1400 ana menyu"
     >
-      <div className="panel-enter flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-amber-300/40 bg-[#1c1610]/97 shadow-2xl">
+      <div className="panel-enter flex max-h-[94dvh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-amber-300/40 bg-[#1c1610]/98 shadow-2xl">
         {/* Regal Medieval Header */}
-        <div className="shrink-0 border-b border-amber-300/20 bg-gradient-to-b from-[#302316] to-[#1c1610] px-6 py-5 text-center">
-          <div className="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-xl border border-amber-300/45 bg-amber-500/15 text-amber-300">
-            <Swords className="h-5 w-5" aria-hidden="true" />
+        <div className="shrink-0 border-b border-amber-300/20 bg-gradient-to-b from-[#302316] to-[#1c1610] px-4 py-3 text-center sm:px-6 sm:py-5">
+          <div className="mx-auto mb-1.5 flex h-8 w-8 items-center justify-center rounded-lg border border-amber-300/45 bg-amber-500/15 text-amber-300 sm:mb-2.5 sm:h-11 sm:w-11 sm:rounded-xl">
+            <Swords className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
           </div>
           <h1
-            className="text-2xl font-bold tracking-wide text-amber-50 sm:text-3xl"
+            className="text-xl font-bold tracking-wide text-amber-50 sm:text-3xl"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Sərkərdə 1400
           </h1>
-          <p className="mt-1 text-xs text-amber-200/75">
+          <p className="mt-0.5 text-[11px] text-amber-200/75 sm:mt-1 sm:text-xs">
             Orta əsrlər strategiya xəritəsi · 1400-cü il
           </p>
 
@@ -275,7 +275,7 @@ export function MainMenu({
           </div>
         </div>
 
-        <div className="panel-scroll overflow-y-auto p-5 sm:p-6">
+        <div className="panel-scroll overflow-y-auto p-3 sm:p-6">
           {room ? (
             /* Live Multiplayer Room Lobby */
             <div className="space-y-4">
@@ -393,20 +393,20 @@ export function MainMenu({
                 <button
                   type="button"
                   onClick={savedSingleplayer ? onContinueSingleplayer : onNewSingleplayer}
-                  className="group flex w-full items-center gap-3.5 rounded-xl border border-amber-300/35 bg-[#291f16] px-4 py-4 text-left transition-colors hover:border-amber-300/70 hover:bg-[#34271b] cursor-pointer"
+                  className="group flex w-full items-center gap-2.5 rounded-xl border border-amber-300/35 bg-[#291f16] px-3 py-2.5 text-left transition-colors hover:border-amber-300/70 hover:bg-[#34271b] cursor-pointer sm:gap-3.5 sm:px-4 sm:py-4"
                 >
                   {savedSingleplayer ? (
                     <MedievalBanner
                       countryKey={savedSingleplayer.controlledCountry.key}
-                      className="h-9 w-11 shrink-0 rounded-md border border-amber-300/45"
+                      className="h-7 w-9 shrink-0 rounded-md border border-amber-300/45 sm:h-9 sm:w-11"
                     />
                   ) : (
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-amber-300/35 bg-amber-500/15 text-amber-300">
-                      <User className="h-5 w-5" aria-hidden="true" />
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-300/35 bg-amber-500/15 text-amber-300 sm:h-11 sm:w-11">
+                      <User className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                     </span>
                   )}
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold text-amber-50">
+                    <div className="text-xs font-semibold text-amber-50 sm:text-sm">
                       {savedSingleplayer ? 'Davam et (Singleplayer)' : 'Tək nəfərlik (Singleplayer)'}
                     </div>
                     <div className="mt-0.5 truncate text-xs text-amber-200/75">
@@ -435,9 +435,9 @@ export function MainMenu({
                   onRefreshRooms();
                   setStep('multi');
                 }}
-                className="group flex w-full items-center gap-3.5 rounded-xl border border-emerald-400/35 bg-[#1b2922] px-4 py-4 text-left transition-colors hover:border-emerald-400/70 hover:bg-[#22362b] cursor-pointer"
+                className="group flex w-full items-center gap-2.5 rounded-xl border border-emerald-400/35 bg-[#1b2922] px-3 py-2.5 text-left transition-colors hover:border-emerald-400/70 hover:bg-[#22362b] cursor-pointer sm:gap-3.5 sm:px-4 sm:py-4"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-emerald-400/35 bg-emerald-500/15 text-emerald-300">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-400/35 bg-emerald-500/15 text-emerald-300 sm:h-11 sm:w-11">
                   <Users className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">

@@ -45,18 +45,18 @@ export function MultiplayerBar({
   return (
     <>
       {/* Compact Room Badge (top-right below header on both mobile & desktop, clear of nav bars) */}
-      <div className="fixed right-3 top-[calc(3.75rem+env(safe-area-inset-top,0px))] z-30 md:right-4 md:top-[76px]">
+      <div className="fixed right-2 top-[calc(2.9rem+env(safe-area-inset-top,0px))] z-30 md:right-4 md:top-[76px]">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-9 items-center gap-2 rounded-lg border border-emerald-400/40 bg-[#1a221c]/94 px-3 text-xs font-semibold text-emerald-100 shadow-lg hover:bg-[#223026] cursor-pointer"
+          className="flex h-7 items-center gap-1.5 rounded-md border border-emerald-400/40 bg-[#1a221c]/94 px-2 text-[10px] font-semibold text-emerald-100 shadow-lg hover:bg-[#223026] cursor-pointer sm:h-9 sm:gap-2 sm:rounded-lg sm:px-3 sm:text-xs"
         >
           <span
-            className={`h-2 w-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-amber-400'}`}
+            className={`h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2 ${connected ? 'bg-emerald-400' : 'bg-amber-400'}`}
           />
-          <Users className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+          <Users className="h-3 w-3 text-emerald-300 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           <span style={{ fontFamily: 'var(--font-mono)' }}>{room.code}</span>
-          <span className="text-[11px] text-emerald-200/75">({room.players.length})</span>
+          <span className="text-[10px] text-emerald-200/75 sm:text-[11px]">({room.players.length})</span>
         </button>
 
         {open && (
